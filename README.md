@@ -4,7 +4,7 @@ AJEET DEVX is a responsive, dependency-free project portfolio that can be hosted
 
 ## Customize a project
 
-To customize a repository's display name, description, thumbnail, features, APK, or PWA URL, add an override object inside the `projectDetails` array in `assets/js/projects.js`. Its `slug` must exactly match the repository's actual GitHub name; `name` is the polished title visitors see:
+To customize a repository's display name, description, thumbnail, features, APK, or PWA URL, add an override object inside the `projectDetails` array in `assets/js/projects.js`. Set `slug` to the repository name, or use its stable GitHub `repoId` to give it a clean project URL alias; `name` is the polished title visitors see:
 
 ```js
 export const projectDetails = [{

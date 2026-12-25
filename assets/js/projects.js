@@ -18,7 +18,8 @@ export const projectDetails = [
     liveDemoUrl: "https://ajeetnova.github.io/username-/",
   },
   {
-    slug: "ajeetdevx",
+    repoId: 1511360655,
+    slug: "ajeet-nova",
     name: "AJEET NOVA",
     shortDescription: "A responsive project hub for web development, programming, and AI.",
     description: "A polished personal project hub built with plain HTML, CSS, and JavaScript. Its project cards and individual preview pages are generated from a central project data file.",
@@ -27,8 +28,8 @@ export const projectDetails = [
     features: ["Responsive project hub", "Search and category filters", "Project previews generated from one data file"],
     status: "Public project",
     featured: false,
-    thumbnail: "https://raw.githubusercontent.com/AjeetNova/ajeetdevx/main/assets/og-card.svg",
-    logo: "https://raw.githubusercontent.com/AjeetNova/ajeetdevx/main/assets/logo.svg",
+    thumbnail: "assets/project-covers/ajeet-nova.svg",
+    logo: "favicon.svg",
   },
 ];
 export const projects = [];
@@ -51,11 +52,18 @@ export async function loadProjects() {
     if (repositories.length < 100) break;
   }
 
-  const detailsBySlug = new Map(projectDetails.map((project) => [project.slug, project]));
-  const repositoriesBySlug = new Map(discovered.map((repository) => [
-    repository.name,
-    {
-      slug: repository.name,
+  const detailsBySlug = new Map(projectDetails
+    .filter((project) => !project.repoId)
+    .map((project) => [project.slug, project]));
+  const detailsByRepoId = new Map(projectDetails
+    .filter((project) => project.repoId)
+    .map((project) => [project.repoId, project]));
+  const repositoriesBySlug = new Map();
+  for (const repository of discovered) {
+    const details = detailsByRepoId.get(repository.id) || detailsBySlug.get(repository.name);
+    const overrides = details || {};
+    const project = {
+      slug: overrides.slug || repository.name,
       name: repository.name,
       shortDescription: repository.description || "No description has been added to this repository yet.",
       description: repository.description || "No description has been added to this repository yet.",
@@ -72,9 +80,10 @@ export async function loadProjects() {
       githubUrl: repository.html_url,
       apk: null,
       pwaInstallUrl: "",
-      ...detailsBySlug.get(repository.name),
-    },
-  ]));
+      ...overrides,
+    };
+    repositoriesBySlug.set(project.slug, project);
+  }
 
   for (const [slug, details] of detailsBySlug) {
     if (!repositoriesBySlug.has(slug)) repositoriesBySlug.set(slug, details);
