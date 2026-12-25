@@ -1,4 +1,5 @@
 export const githubAccount = "AjeetNova";
+const hiddenRepositoryIds = new Set([1511360655]);
 
 // Public, non-fork repositories are discovered from GitHub. Add optional project
 // details here when you want to provide real screenshots, features, APKs, or demos.
@@ -16,20 +17,6 @@ export const projectDetails = [
     thumbnail: "assets/project-covers/ajeet-devx.svg",
     logo: "favicon.svg",
     liveDemoUrl: "https://ajeetnova.github.io/username-/",
-  },
-  {
-    repoId: 1511360655,
-    slug: "ajeet-nova",
-    name: "AJEET NOVA",
-    shortDescription: "A responsive project hub for web development, programming, and AI.",
-    description: "A polished personal project hub built with plain HTML, CSS, and JavaScript. Its project cards and individual preview pages are generated from a central project data file.",
-    category: "Portfolio",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    features: ["Responsive project hub", "Search and category filters", "Project previews generated from one data file"],
-    status: "Public project",
-    featured: false,
-    thumbnail: "assets/project-covers/ajeet-nova.svg",
-    logo: "favicon.svg",
   },
 ];
 export const projects = [];
@@ -52,6 +39,7 @@ export async function loadProjects() {
       !repository.fork
       && repository.size > 0
       && repository.name.toLowerCase() !== githubAccount.toLowerCase()
+      && !hiddenRepositoryIds.has(repository.id)
     )));
     if (repositories.length < 100) break;
   }
