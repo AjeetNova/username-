@@ -1,6 +1,6 @@
-# AJEET DEVX
+# AJEET NOVA
 
-AJEET DEVX is a responsive, dependency-free project portfolio that can be hosted on GitHub Pages. The homepage automatically discovers every public, non-fork repository on the **AjeetNova** GitHub account. New public repositories appear automatically; no card or page edits are needed. Private repositories and forks are not included.
+AJEET NOVA is a responsive, dependency-free project portfolio that can be hosted on GitHub Pages. The homepage automatically discovers every public, non-fork repository on the **AjeetNova** GitHub account. New public repositories appear automatically; no card or page edits are needed. Private repositories and forks are not included.
 
 ## Customize a project
 
