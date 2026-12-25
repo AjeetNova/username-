@@ -5,7 +5,7 @@ export const githubAccount = "AjeetNova";
 export const projectDetails = [
   {
     slug: "username-",
-    name: "AJEET DEVX",
+    name: "AjeetNova",
     shortDescription: "A polished home for every project, experiment, and idea.",
     description: "A responsive personal project hub that brings Ajeet's work together in one place, with searchable project cards and dedicated project previews.",
     category: "Portfolio",
