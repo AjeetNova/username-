@@ -1,6 +1,6 @@
 # AJEET NOVA
 
-AJEET NOVA is a responsive, dependency-free project portfolio that can be hosted on GitHub Pages. The homepage automatically discovers every public, non-fork repository on the **AjeetNova** GitHub account. New public repositories appear automatically; no card or page edits are needed. Private repositories and forks are not included.
+AJEET NOVA is a responsive, dependency-free project portfolio that can be hosted on GitHub Pages. The homepage automatically discovers public, non-fork project repositories with files from the **AjeetNova** GitHub account. The profile README repository and empty repositories are skipped. Each project appears once in a single searchable grid; featured projects are highlighted and sorted to the top. New public project repositories appear automatically; no card or page edits are needed. Private repositories and forks are not included.
 
 ## Customize a project
 

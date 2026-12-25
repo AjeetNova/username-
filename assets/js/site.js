@@ -7,10 +7,6 @@ const registryStatus = document.querySelector("#registry-status");
 const searchInput = document.querySelector("#project-search");
 const filterList = document.querySelector("#category-filters");
 const count = document.querySelector("#project-count");
-const featuredSection = document.querySelector("#featured-section");
-const featuredGrid = document.querySelector("#featured-grid");
-const recentSection = document.querySelector("#recent-section");
-const recentGrid = document.querySelector("#recent-grid");
 
 document.querySelectorAll("[data-github-profile]").forEach((link) => {
   link.href = githubProfile;
@@ -82,6 +78,12 @@ function projectCard(project) {
     status.textContent = project.status;
     meta.append(status);
   }
+  if (project.featured) {
+    const featured = document.createElement("span");
+    featured.className = "project-label";
+    featured.textContent = "Featured";
+    meta.append(featured);
+  }
   const title = document.createElement("h3");
   title.textContent = project.name;
   const description = document.createElement("p");
@@ -132,7 +134,10 @@ function matchingProjects() {
 }
 
 function renderProjects() {
-  const filtered = matchingProjects();
+  const filtered = matchingProjects().sort((a, b) => {
+    if (a.featured !== b.featured) return Number(b.featured) - Number(a.featured);
+    return (Date.parse(b.addedAt || "") || 0) - (Date.parse(a.addedAt || "") || 0);
+  });
   projectGrid.replaceChildren(...filtered.map(projectCard));
   count.textContent = String(projects.length).padStart(2, "0");
   emptyState.hidden = filtered.length !== 0;
@@ -148,17 +153,6 @@ function renderProjects() {
     emptyTitle.textContent = "Your next idea goes here";
     emptyCopy.textContent = "Projects added to the central registry will appear here automatically.";
   }
-}
-
-function renderHighlights() {
-  const featured = projects.filter((project) => project.featured).slice(0, 3);
-  featuredSection.hidden = featured.length === 0;
-  featuredGrid.replaceChildren(...featured.map(projectCard));
-  const recent = projects.filter((project) => Number.isFinite(Date.parse(project.addedAt || "")))
-    .sort((a, b) => (Date.parse(b.addedAt || "") || 0) - (Date.parse(a.addedAt || "") || 0))
-    .slice(0, 3);
-  recentSection.hidden = recent.length === 0;
-  recentGrid.replaceChildren(...recent.map(projectCard));
 }
 
 filterList.addEventListener("click", (event) => {
@@ -181,7 +175,6 @@ async function refreshProjects() {
     await loadProjects();
     registryStatus.hidden = true;
     renderFilters();
-    renderHighlights();
     renderProjects();
   } catch (error) {
     console.error("Could not load repositories from GitHub.", error);
@@ -196,7 +189,6 @@ async function refreshProjects() {
     retry.addEventListener("click", refreshProjects, { once: true });
     registryStatus.append(message, retry);
     renderFilters();
-    renderHighlights();
     renderProjects();
   }
 }
@@ -253,6 +245,5 @@ navLinks.addEventListener("click", (event) => {
 });
 
 renderFilters();
-renderHighlights();
 renderProjects();
 refreshProjects();

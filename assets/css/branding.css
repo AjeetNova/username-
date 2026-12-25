@@ -1,3 +1,53 @@
 .brand-name .brand-accent {
   margin-left: 0;
 }
+
+.project-meta {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.project-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border: 1px solid rgba(167, 139, 250, .26);
+  border-radius: 30px;
+  background: rgba(167, 139, 250, .09);
+  color: #c7b6ff;
+  font: 8px var(--mono);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-art {
+  height: 190px;
+}
+
+.project-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.project-card h3 {
+  margin-top: 11px;
+}
+
+.project-card-body > p {
+  flex: 1;
+}
+
+.card-actions {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .project-art {
+    height: 205px;
+  }
+}

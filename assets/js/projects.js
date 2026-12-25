@@ -48,7 +48,11 @@ export async function loadProjects() {
     if (!Array.isArray(repositories)) {
       throw new Error("GitHub returned an unexpected repository list.");
     }
-    discovered.push(...repositories.filter((repository) => !repository.fork));
+    discovered.push(...repositories.filter((repository) => (
+      !repository.fork
+      && repository.size > 0
+      && repository.name.toLowerCase() !== githubAccount.toLowerCase()
+    )));
     if (repositories.length < 100) break;
   }
 
