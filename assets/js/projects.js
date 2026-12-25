@@ -2,7 +2,35 @@ export const githubAccount = "AjeetNova";
 
 // Public, non-fork repositories are discovered from GitHub. Add optional project
 // details here when you want to provide real screenshots, features, APKs, or demos.
-export const projectDetails = [];
+export const projectDetails = [
+  {
+    slug: "username-",
+    name: "AJEET DEVX",
+    shortDescription: "A polished home for every project, experiment, and idea.",
+    description: "A responsive personal project hub that brings Ajeet's work together in one place, with searchable project cards and dedicated project previews.",
+    category: "Portfolio",
+    technologies: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+    features: ["Automatic public repository discovery", "Search and category filters", "Individual project preview pages"],
+    status: "Live portfolio",
+    featured: true,
+    thumbnail: "assets/project-covers/ajeet-devx.svg",
+    logo: "favicon.svg",
+    liveDemoUrl: "https://ajeetnova.github.io/username-/",
+  },
+  {
+    slug: "ajeetdevx",
+    name: "AJEET NOVA",
+    shortDescription: "A responsive project hub for web development, programming, and AI.",
+    description: "A polished personal project hub built with plain HTML, CSS, and JavaScript. Its project cards and individual preview pages are generated from a central project data file.",
+    category: "Portfolio",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    features: ["Responsive project hub", "Search and category filters", "Project previews generated from one data file"],
+    status: "Public project",
+    featured: false,
+    thumbnail: "https://raw.githubusercontent.com/AjeetNova/ajeetdevx/main/assets/og-card.svg",
+    logo: "https://raw.githubusercontent.com/AjeetNova/ajeetdevx/main/assets/logo.svg",
+  },
+];
 export const projects = [];
 
 export async function loadProjects() {
