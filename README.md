@@ -55,6 +55,10 @@ Then visit <http://localhost:8000>.
 
 GitHub Pages is configured for this repository and the site deploys from `main` with `.github/workflows/pages.yml`. The site uses relative asset paths and works at <https://ajeetnova.github.io/username-/>. The included `404.html` provides a branded not-found page.
 
+## Search engine discovery
+
+The homepage includes a canonical URL, search-friendly title and description, social preview metadata, and Person structured data. `robots.txt` allows crawling and points search engines to `sitemap.xml`. After deployment, add `https://ajeetnova.github.io/username-/` as a property in Google Search Console and submit `https://ajeetnova.github.io/username-/sitemap.xml`. Search engines decide when and whether to index a site; metadata cannot guarantee a ranking or an immediate result.
+
 ## Project fields
 
 | Field | Purpose |
