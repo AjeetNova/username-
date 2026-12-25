@@ -1,4 +1,4 @@
-name: Deploy AJEET DEVX to GitHub Pages
+name: Deploy AJEET NOVA to GitHub Pages
 
 on:
   push:

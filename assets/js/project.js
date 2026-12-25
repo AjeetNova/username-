@@ -144,7 +144,7 @@ function renderProject(project) {
   }
   page.append(main);
   root.replaceChildren(page);
-  document.title = `${project.name} — AJEET DEVX`;
+  document.title = `${project.name} — AJEET NOVA`;
 }
 
 const slug = new URLSearchParams(window.location.search).get("slug");
@@ -172,6 +172,6 @@ function showNotFound() {
   root.replaceChildren();
   const notFound = document.querySelector("#project-not-found");
   notFound.hidden = false;
-  document.title = "Project not found — AJEET DEVX";
+  document.title = "Project not found — AJEET NOVA";
 }
 loadProject();
