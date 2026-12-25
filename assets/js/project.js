@@ -1,7 +1,7 @@
-import { projects } from "./projects.js";
+import { githubAccount, loadProjects } from "./projects.js";
 
 const root = document.querySelector("#project-detail");
-const githubProfile = "https://github.com/ajeetdevx";
+const githubProfile = `https://github.com/${githubAccount}`;
 document.querySelectorAll("[data-github-profile]").forEach((link) => {
   link.href = githubProfile;
 });
@@ -148,12 +148,30 @@ function renderProject(project) {
 }
 
 const slug = new URLSearchParams(window.location.search).get("slug");
-const project = projects.find((entry) => entry.slug === slug);
-if (project) {
-  renderProject(project);
-} else {
+async function loadProject() {
+  root.replaceChildren(textElement("p", "registry-status", "Loading project details from GitHub…"));
+  try {
+    const projects = await loadProjects();
+    const project = projects.find((entry) => entry.slug === slug);
+    if (project) {
+      renderProject(project);
+      return;
+    }
+    showNotFound();
+  } catch (error) {
+    console.error("Could not load this project from GitHub.", error);
+    root.replaceChildren();
+    const status = document.querySelector("#registry-status");
+    status.textContent = "Could not load project details from GitHub. Check your connection and reload the page.";
+    status.classList.add("registry-error");
+    status.hidden = false;
+  }
+}
+
+function showNotFound() {
   root.replaceChildren();
   const notFound = document.querySelector("#project-not-found");
   notFound.hidden = false;
   document.title = "Project not found — AJEET DEVX";
 }
+loadProject();

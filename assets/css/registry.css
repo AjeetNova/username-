@@ -1,0 +1,5 @@
+.registry-status{display:flex;align-items:center;gap:12px;margin:8px 0 14px;padding:12px 14px;border:1px solid rgba(162,171,207,.13);border-radius:8px;color:#aaaec1;background:rgba(255,255,255,.025);font-size:11px}
+.registry-status[hidden]{display:none}
+.registry-error{border-color:rgba(238,134,153,.25);color:#f0a4b2}
+.registry-retry{border:1px solid rgba(167,139,250,.35);border-radius:6px;background:rgba(167,139,250,.1);color:#d5c8ff;padding:6px 10px;font-size:10px;cursor:pointer}
+.registry-retry:hover{background:rgba(167,139,250,.2)}

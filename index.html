@@ -11,6 +11,7 @@
   <title>AJEET DEVX — Personal Project Hub</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/registry.css">
   <script type="module" src="assets/js/site.js"></script>
 </head>
 <body>
@@ -20,7 +21,7 @@
       <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#about">About</a><a href="#projects">Projects</a>
-        <a class="nav-github" data-github-profile href="https://github.com/ajeetdevx" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-github" data-github-profile href="https://github.com/AjeetNova" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -33,7 +34,7 @@
           <p class="hero-description">A curious student turning ideas into projects — learning by building, one line of code at a time.</p>
           <div class="hero-actions">
             <a href="#projects" class="button button-primary">Explore my projects <span aria-hidden="true">↘</span></a>
-            <a data-github-profile href="https://github.com/ajeetdevx" class="button button-outline" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+            <a data-github-profile href="https://github.com/AjeetNova" class="button button-outline" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-stat"><span id="project-count">00</span><span>PROJECTS IN THE HUB</span></div>
         </div>
@@ -62,6 +63,7 @@
       <section class="projects-section section-wrap" id="projects">
         <div class="section-label"><span>02 / THE WORKBENCH</span><i></i></div>
         <div class="projects-heading"><div><p class="hero-kicker">IDEAS IN PROGRESS</p><h2>Explore my <span>projects.</span></h2></div><p class="projects-intro">Experiments, tools and ideas brought to life. Each one starts with a question.</p></div>
+        <p id="registry-status" class="registry-status" role="status" aria-live="polite">Loading public repositories from GitHub…</p>
         <div id="featured-section" class="highlight-section" hidden><div class="subsection-heading"><h3>Featured</h3><span>HAND-PICKED WORK</span></div><div id="featured-grid" class="project-grid"></div></div>
         <div id="recent-section" class="highlight-section" hidden><div class="subsection-heading"><h3>Recently added</h3><span>FRESH FROM THE WORKBENCH</span></div><div id="recent-grid" class="project-grid"></div></div>
         <div class="project-controls">
@@ -69,9 +71,9 @@
           <div id="category-filters" class="filter-list" aria-label="Filter projects by category"></div>
         </div>
         <div id="project-grid" class="project-grid" aria-live="polite"></div>
-        <div id="empty-state" class="empty-state"><div class="empty-orbit"><span>✳</span></div><h3>Your next idea goes here</h3><p>Projects added to the central registry will appear here automatically.</p><a data-github-profile href="https://github.com/ajeetdevx" target="_blank" rel="noopener noreferrer">Follow along on GitHub <span aria-hidden="true">↗</span></a></div>
+        <div id="empty-state" class="empty-state"><div class="empty-orbit"><span>✳</span></div><h3>Your projects are loading</h3><p>Public repositories from the AjeetNova GitHub profile will appear here automatically.</p><a data-github-profile href="https://github.com/AjeetNova" target="_blank" rel="noopener noreferrer">Follow along on GitHub <span aria-hidden="true">↗</span></a></div>
       </section>
-      <section class="cta-section section-wrap"><div class="cta-card"><span class="cta-spark">✳</span><p class="hero-kicker">LET'S BUILD THE FUTURE</p><h2>Curiosity is just<br>the <span>beginning.</span></h2><p>Follow my journey as I learn, experiment and turn ideas into reality.</p><a data-github-profile href="https://github.com/ajeetdevx" target="_blank" rel="noopener noreferrer" class="button button-primary">Find me on GitHub <span aria-hidden="true">↗</span></a></div></section>
+      <section class="cta-section section-wrap"><div class="cta-card"><span class="cta-spark">✳</span><p class="hero-kicker">LET'S BUILD THE FUTURE</p><h2>Curiosity is just<br>the <span>beginning.</span></h2><p>Follow my journey as I learn, experiment and turn ideas into reality.</p><a data-github-profile href="https://github.com/AjeetNova" target="_blank" rel="noopener noreferrer" class="button button-primary">Find me on GitHub <span aria-hidden="true">↗</span></a></div></section>
     </main>
     <footer class="site-footer section-wrap"><a class="brand" href="index.html"><span class="brand-mark">A<span>.</span></span><span class="brand-name">AJEET<span>DEVX</span></span></a><p>MADE WITH CURIOSITY <span>✳</span> IN INDIA</p><span>© <span data-year></span> AJEET VISHWAKARMA</span></footer>
   </div>

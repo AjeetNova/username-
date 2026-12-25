@@ -1,2 +1,56 @@
-// Add each real project here. The homepage and detail pages are generated from this registry.
+export const githubAccount = "AjeetNova";
+
+// Public, non-fork repositories are discovered from GitHub. Add optional project
+// details here when you want to provide real screenshots, features, APKs, or demos.
+export const projectDetails = [];
 export const projects = [];
+
+export async function loadProjects() {
+  const discovered = [];
+  for (let page = 1; ; page += 1) {
+    const response = await fetch(
+      `https://api.github.com/users/${githubAccount}/repos?per_page=100&sort=updated&page=${page}`,
+      { headers: { Accept: "application/vnd.github+json" } },
+    );
+    if (!response.ok) {
+      throw new Error(`GitHub returned ${response.status} while loading repositories.`);
+    }
+    const repositories = await response.json();
+    if (!Array.isArray(repositories)) {
+      throw new Error("GitHub returned an unexpected repository list.");
+    }
+    discovered.push(...repositories.filter((repository) => !repository.fork));
+    if (repositories.length < 100) break;
+  }
+
+  const detailsBySlug = new Map(projectDetails.map((project) => [project.slug, project]));
+  const repositoriesBySlug = new Map(discovered.map((repository) => [
+    repository.name,
+    {
+      slug: repository.name,
+      name: repository.name,
+      shortDescription: repository.description || "No description has been added to this repository yet.",
+      description: repository.description || "No description has been added to this repository yet.",
+      category: repository.language || "Repository",
+      technologies: repository.language ? [repository.language, ...(repository.topics || [])] : (repository.topics || []),
+      features: [],
+      status: repository.archived ? "Archived" : "Public repository",
+      featured: false,
+      addedAt: repository.created_at,
+      thumbnail: "",
+      logo: "",
+      screenshots: [],
+      liveDemoUrl: repository.homepage || "",
+      githubUrl: repository.html_url,
+      apk: null,
+      pwaInstallUrl: "",
+      ...detailsBySlug.get(repository.name),
+    },
+  ]));
+
+  for (const [slug, details] of detailsBySlug) {
+    if (!repositoriesBySlug.has(slug)) repositoriesBySlug.set(slug, details);
+  }
+  projects.splice(0, projects.length, ...repositoriesBySlug.values());
+  return projects;
+}

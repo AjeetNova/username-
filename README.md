@@ -1,13 +1,13 @@
 # AJEET DEVX
 
-AJEET DEVX is a responsive, dependency-free project portfolio that can be hosted on GitHub Pages. The homepage and project detail pages are generated from one project registry; there are no sample projects or invented demo/download links.
+AJEET DEVX is a responsive, dependency-free project portfolio that can be hosted on GitHub Pages. The homepage automatically discovers every public, non-fork repository on the **AjeetNova** GitHub account. New public repositories appear automatically; no card or page edits are needed. Private repositories and forks are not included.
 
-## Add a project
+## Customize a project
 
-Edit `assets/js/projects.js` and add one object to the exported `projects` array:
+To add extra project details (real screenshots, features, APK, or PWA URL), add an override object inside the `projectDetails` array in `assets/js/projects.js`. Its `slug` must exactly match the GitHub repository name:
 
 ```js
-{
+export const projectDetails = [{
   slug: "your-project", // unique URL-safe ID
   name: "Your project name",
   shortDescription: "A concise description for the project card.",
@@ -22,25 +22,24 @@ Edit `assets/js/projects.js` and add one object to the exported `projects` array
   logo: "", // optional image URL or repository-relative path
   screenshots: [], // optional real screenshot URLs/paths
   liveDemoUrl: "", // optional; use the actual deployed demo URL
-  githubUrl: "", // actual repository URL
   apk: null, // optional; see below
   pwaInstallUrl: "" // optional URL to the actual installable web app
-}
+}];
 ```
 
-Only `slug`, `name`, `shortDescription`, `description`, `category`, and the actual `githubUrl` are needed to get started. Add actual features, technologies, screenshots, and links as they become available. Cards and detail pages are generated automatically from this file.
+GitHub fills in the repository name, description, language, topics, creation date, and repository URL automatically. An override only needs the `slug` plus the real fields you want to customize.
 
 For a real APK, replace `null` with an object containing its direct GitHub Release asset URL, version, and (if known) file size:
 
 ```js
 apk: {
-  url: "", // actual GitHub Release APK asset URL
+  url: "https://github.com/AjeetNova/your-project/releases/download/v1.0.0/app.apk",
   version: "1.0.0",
   size: "12 MB"
 }
 ```
 
-The APK button is hidden unless a valid APK URL is provided. A PWA button is shown only when `pwaInstallUrl` points to the real installable app. It opens that app; the browser controls the installation prompt.
+The APK button is hidden unless a real APK URL is provided. A PWA button is shown only when `pwaInstallUrl` points to the real installable app. It opens that app; the browser controls the installation prompt.
 
 ## Run locally
 
@@ -54,7 +53,7 @@ Then visit <http://localhost:8000>.
 
 ## Publish with GitHub Pages
 
-In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. The site uses relative asset paths and works at a GitHub Pages project URL. The included `404.html` provides a branded not-found page.
+GitHub Pages is configured for this repository and the site deploys from `main` with `.github/workflows/pages.yml`. The site uses relative asset paths and works at <https://ajeetnova.github.io/username-/>. The included `404.html` provides a branded not-found page.
 
 ## Project fields
 
@@ -69,4 +68,4 @@ In the repository, open **Settings → Pages**, choose **Deploy from a branch**,
 | `apk` | Optional release asset, version, and file size |
 | `pwaInstallUrl` | Optional link to the actual installable PWA |
 
-Use only project links and media that exist. Leave optional values empty until they are real.
+The website loads the public account repository list from the GitHub API, so visitors need an internet connection. Use only project links and media that exist; leave optional values out until they are real.

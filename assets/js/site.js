@@ -1,8 +1,9 @@
-import { projects } from "./projects.js";
+import { githubAccount, loadProjects, projects } from "./projects.js";
 
-const githubProfile = "https://github.com/ajeetdevx";
+const githubProfile = `https://github.com/${githubAccount}`;
 const projectGrid = document.querySelector("#project-grid");
 const emptyState = document.querySelector("#empty-state");
+const registryStatus = document.querySelector("#registry-status");
 const searchInput = document.querySelector("#project-search");
 const filterList = document.querySelector("#category-filters");
 const count = document.querySelector("#project-count");
@@ -137,7 +138,10 @@ function renderProjects() {
   emptyState.hidden = filtered.length !== 0;
   const emptyTitle = emptyState.querySelector("h3");
   const emptyCopy = emptyState.querySelector("p");
-  if (projects.length && filtered.length === 0) {
+  if (!projects.length) {
+    emptyTitle.textContent = "No public repositories found";
+    emptyCopy.textContent = "Public, non-fork repositories from the GitHub profile will appear here.";
+  } else if (filtered.length === 0) {
     emptyTitle.textContent = "No matching projects";
     emptyCopy.textContent = "Try another search or category.";
   } else {
@@ -168,6 +172,34 @@ filterList.addEventListener("click", (event) => {
   renderProjects();
 });
 searchInput.addEventListener("input", renderProjects);
+
+async function refreshProjects() {
+  registryStatus.hidden = false;
+  registryStatus.textContent = "Loading public repositories from GitHub…";
+  registryStatus.classList.remove("registry-error");
+  try {
+    await loadProjects();
+    registryStatus.hidden = true;
+    renderFilters();
+    renderHighlights();
+    renderProjects();
+  } catch (error) {
+    console.error("Could not load repositories from GitHub.", error);
+    registryStatus.classList.add("registry-error");
+    registryStatus.replaceChildren();
+    const message = document.createElement("span");
+    message.textContent = "Could not load projects from GitHub. Check your connection and try again.";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "registry-retry";
+    retry.textContent = "Retry";
+    retry.addEventListener("click", refreshProjects, { once: true });
+    registryStatus.append(message, retry);
+    renderFilters();
+    renderHighlights();
+    renderProjects();
+  }
+}
 
 const phrases = [
   "Hi, I'm Ajeet Vishwakarma",
@@ -223,3 +255,4 @@ navLinks.addEventListener("click", (event) => {
 renderFilters();
 renderHighlights();
 renderProjects();
+refreshProjects();
